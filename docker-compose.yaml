@@ -1,0 +1,48 @@
+version: '3.8'
+
+x-global-env: &global-env
+  ENVIRONMENT: development
+  ENCRYPTION_SECRET_KEY:  
+  VAULT_API_KEY: 
+
+services:
+  vault:
+    image: hashicorp/vault:latest
+    container_name: vault
+    environment:
+      VAULT_DEV_ROOT_TOKEN_ID: root
+      VAULT_DEV_LISTEN_ADDRESS: "0.0.0.0:8200"
+    ports:
+      - "8200:8200"
+    cap_add:
+      - IPC_LOCK
+
+  itaxudb:
+    image: postgres:latest
+    container_name: itaxudb
+    environment:
+      POSTGRES_USER: root
+      POSTGRES_PASSWORD: anubhav
+      POSTGRES_DB: itaxudb
+    ports:
+      - "5432:5432"
+    volumes:
+      - itaxudb_data:/var/lib/postgresql/data
+
+  itaxu:
+    build:
+      context: .
+      dockerfile: itaxu.Dockerfile
+    container_name: itaxu
+    depends_on:
+      - itaxudb
+    environment:
+      DB_HOST: itaxudb
+      DB_USER: root
+      DB_PASSWORD: anubhav
+      DB_NAME: itaxudb
+    ports:
+      - "8000:8000"
+
+volumes:
+  itaxudb_data:

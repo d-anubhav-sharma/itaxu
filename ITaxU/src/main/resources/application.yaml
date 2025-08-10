@@ -1,0 +1,23 @@
+spring:
+  application:
+    name: ITaxU
+  itaxu:
+    datasource:
+      url: jdbc:postgresql://localhost:5432/itaxu
+      username-key: itaxu_user
+      password-key: itaxu_password
+      driver-class-name: org.postgresql.Driver
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+  jackson:
+    serialization:
+      fail-on-empty-beans: false
+itaxu:
+  vault:
+    url: http://localhost:8200/v1/secret/data
+    encryptedVaultToken: itaxu_vault_token
